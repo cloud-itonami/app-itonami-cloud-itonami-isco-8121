@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8121
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.metalprocessingplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8121")
+  (:iri-base "https://itonami.cloud/ns/metal-processing-plant-operations#")
+
+  (class :metal-processing-plant-operations/FurnaceThermalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-processing-plant-operations/DomainGovernedArtifact])
+    (:primary-key :metal-processing-plant-operations/thermalRecordId)
+    (:required [:metal-processing-plant-operations/thermalRecordId :metal-processing-plant-operations/measuredTemperatureCelsius :metal-processing-plant-operations/sensorZone :metal-processing-plant-operations/captureTimestamp :metal-processing-plant-operations/robotId :metal-processing-plant-operations/isWithinTolerance :metal-processing-plant-operations/actorProfileId])
+    (:invariant "If actionClassification is 'safety-critical' or 'high', then requiresHumanSignoff must be true and gateDecision must not be 'approved' unles")
+    (:meaning "Enforces that safety-critical and high-classification actions cannot be auto-approved without human sign-off."))
+
+  (class :metal-processing-plant-operations/MetalSampleBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-processing-plant-operations/DomainGovernedArtifact])
+    (:primary-key :metal-processing-plant-operations/sampleBatchId)
+    (:required [:metal-processing-plant-operations/sampleBatchId :metal-processing-plant-operations/alloyGrade :metal-processing-plant-operations/collectionTimestamp :metal-processing-plant-operations/processStage :metal-processing-plant-operations/sampleCount :metal-processing-plant-operations/analysisPending])
+    (:invariant "If measuredTemperatureCelsius exceeds the zone's upper bound or falls below the lower bound, then isWithinTolerance must be false.")
+    (:meaning "Validates that temperature readings are flagged correctly against operational thresholds."))
+
+  (class :metal-processing-plant-operations/GovernorActionGate
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-processing-plant-operations/DomainGovernedArtifact])
+    (:primary-key :metal-processing-plant-operations/gateId)
+    (:required [:metal-processing-plant-operations/gateId :metal-processing-plant-operations/actionClassification :metal-processing-plant-operations/requiresHumanSignoff :metal-processing-plant-operations/gateTimestamp :metal-processing-plant-operations/gateDecision :metal-processing-plant-operations/approverId])
+    (:invariant "If analysisPending is true, then the batch must not be linked to a completed QualityAuditLedger entry referencing that batch.")
+    (:meaning "Ensures sample batches are tracked through their full analysis lifecycle."))
+
+  (class :metal-processing-plant-operations/QualityAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-processing-plant-operations/DomainGovernedArtifact])
+    (:primary-key :metal-processing-plant-operations/ledgerEntryId)
+    (:required [:metal-processing-plant-operations/ledgerEntryId :metal-processing-plant-operations/auditTimestamp :metal-processing-plant-operations/deviationDescription :metal-processing-plant-operations/correctiveActionTaken :metal-processing-plant-operations/severityLevel :metal-processing-plant-operations/operatorId])
+    (:invariant "If a FurnaceThermalRecord references a RobotActorProfile, then that profile's isOperational must be true at captureTimestamp.")
+    (:meaning "Guarantees that only operational robots can produce new thermal records."))
+
+  (class :metal-processing-plant-operations/RobotActorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-processing-plant-operations/DomainGovernedArtifact])
+    (:primary-key :metal-processing-plant-operations/actorProfileId)
+    (:required [:metal-processing-plant-operations/actorProfileId :metal-processing-plant-operations/robotModel :metal-processing-plant-operations/assignedZones :metal-processing-plant-operations/isOperational :metal-processing-plant-operations/lastHeartbeat :metal-processing-plant-operations/uptimeHours :metal-processing-plant-operations/gateId])
+    (:invariant "If runStatus is 'completed', then at least one QualityAuditLedger entry and one MetalSampleBatch must be linked to this run.")
+    (:meaning "Ensures a production run cannot be closed without associated audit and sample records."))
+
+  (class :metal-processing-plant-operations/ProductionRunRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-processing-plant-operations/DomainGovernedArtifact])
+    (:primary-key :metal-processing-plant-operations/productionRunId)
+    (:required [:metal-processing-plant-operations/productionRunId :metal-processing-plant-operations/runStartTimestamp :metal-processing-plant-operations/runEndTimestamp :metal-processing-plant-operations/outputMassKg :metal-processing-plant-operations/yieldRatePercent :metal-processing-plant-operations/runStatus :metal-processing-plant-operations/thermalRecordId :metal-processing-plant-operations/sampleBatchId :metal-processing-plant-operations/ledgerEntryId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a complete metal processing production run, linking thermal data, samples, and quality outcomes."))
+
+  (relation :metal-processing-plant-operations/thermalRecordForRun
+    (:from :metal-processing-plant-operations/FurnaceThermalRecord)
+    (:to :metal-processing-plant-operations/ProductionRunRecord)
+    (:foreign-key :metal-processing-plant-operations/thermalRecordId))
+
+  (relation :metal-processing-plant-operations/sampleBatchForRun
+    (:from :metal-processing-plant-operations/MetalSampleBatch)
+    (:to :metal-processing-plant-operations/ProductionRunRecord)
+    (:foreign-key :metal-processing-plant-operations/sampleBatchId))
+
+  (relation :metal-processing-plant-operations/governedByActor
+    (:from :metal-processing-plant-operations/GovernorActionGate)
+    (:to :metal-processing-plant-operations/RobotActorProfile)
+    (:foreign-key :metal-processing-plant-operations/gateId))
+
+  (relation :metal-processing-plant-operations/auditForRun
+    (:from :metal-processing-plant-operations/QualityAuditLedger)
+    (:to :metal-processing-plant-operations/ProductionRunRecord)
+    (:foreign-key :metal-processing-plant-operations/ledgerEntryId))
+
+  (relation :metal-processing-plant-operations/actorMonitorsZone
+    (:from :metal-processing-plant-operations/RobotActorProfile)
+    (:to :metal-processing-plant-operations/FurnaceThermalRecord)
+    (:foreign-key :metal-processing-plant-operations/actorProfileId))
+
+  (action :metal-processing-plant-operations/approve-governor-gate
+    (:target :metal-processing-plant-operations/GovernorActionGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human operator approves a pending governor action gate, allowing the robot to proceed with the proposed action."))
+
+  (action :metal-processing-plant-operations/block-governor-gate
+    (:target :metal-processing-plant-operations/GovernorActionGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human operator blocks a proposed robot action, preventing execution and logging the decision."))
+
+  (action :metal-processing-plant-operations/record-quality-deviation
+    (:target :metal-processing-plant-operations/QualityAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new audit ledger entry documenting a detected quality deviation during a production run."))
+
+  (action :metal-processing-plant-operations/close-production-run
+    (:target :metal-processing-plant-operations/ProductionRunRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a production run as completed, finalizing yield calculations and triggering audit review."))
+
+  (action :metal-processing-plant-operations/flag-sample-for-analysis
+    (:target :metal-processing-plant-operations/MetalSampleBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a sample batch as pending laboratory analysis for quality verification."))
+
+)
