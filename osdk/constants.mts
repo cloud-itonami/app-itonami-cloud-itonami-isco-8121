@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-8121" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-812-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.metalprocessingplantoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco8121" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco8121" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Metal Processing Plant Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 8121: independent metal processing plant operators who use monitoring robots under a governor-gated actor to maintain temperature sensing, sampling, and quality records." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/metal-processing-plant-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-8121 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-8121: cloud-itonami-isco-8121" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco8121ToRepositoryAnchor",
+    "fromObject": "Isco8121SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco8121ToCanonicalParent",
+    "fromObject": "Isco8121SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-8121-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FurnaceThermalRecord": "thermalRecordId",
-  "MetalSampleBatch": "sampleBatchId",
-  "GovernorActionGate": "gateId",
-  "QualityAuditLedger": "ledgerEntryId",
-  "RobotActorProfile": "actorProfileId",
-  "ProductionRunRecord": "productionRunId"
+  "Isco8121SchemeEntry": "schemeEntryId",
+  "Isco8121ConceptNode": "conceptNodeId",
+  "Isco8121CrosswalkEdge": "crosswalkEdgeId",
+  "Isco8121Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-governor-gate": {
-    "objectType": "GovernorActionGate",
-    "primaryKey": "gateId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco8121SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "block-governor-gate": {
-    "objectType": "GovernorActionGate",
-    "primaryKey": "gateId"
+  "register-concept-node": {
+    "objectType": "Isco8121ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-quality-deviation": {
-    "objectType": "QualityAuditLedger",
-    "primaryKey": "ledgerEntryId"
-  },
-  "close-production-run": {
-    "objectType": "ProductionRunRecord",
-    "primaryKey": "productionRunId"
-  },
-  "flag-sample-for-analysis": {
-    "objectType": "MetalSampleBatch",
-    "primaryKey": "sampleBatchId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco8121CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
