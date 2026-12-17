@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRunRecord } from './ProductionRunRecord.js';
+import type { Isco8121ConceptNode } from './Isco8121ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,50 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MetalSampleBatch {
+export namespace Isco8121CrosswalkEdge {
   export type PropertyKeys =
-    | 'alloyGrade'
-    | 'analysisPending'
-    | 'collectionTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'processStage'
-    | 'sampleBatchId'
-    | 'sampleCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sampleBatches: ProductionRunRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8121ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlloyGrade'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly alloyGrade: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisPending'
+     *   display name: 'ConceptNodeId'
      */
-    readonly analysisPending: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CollectionTimestamp'
-     */
-    readonly collectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace MetalSampleBatch {
     /**
      *   property status: active
      *
-     *   display name: 'ProcessStage'
+     *   display name: 'MappingRelation'
      */
-    readonly processStage: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleBatchId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sampleBatchId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sampleCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace MetalSampleBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MetalSampleBatch, MetalSampleBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8121CrosswalkEdge, Isco8121CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MetalSampleBatch.Props = keyof MetalSampleBatch.Props,
-  > = $Osdk.Instance<MetalSampleBatch, OPTIONS, K>;
+    K extends keyof Isco8121CrosswalkEdge.Props = keyof Isco8121CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8121CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MetalSampleBatch.Props = keyof MetalSampleBatch.Props,
+    K extends keyof Isco8121CrosswalkEdge.Props = keyof Isco8121CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MetalSampleBatch extends $ObjectTypeDefinition {
+export interface Isco8121CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MetalSampleBatch';
-  primaryKeyApiName: 'sampleBatchId';
+  apiName: 'Isco8121CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MetalSampleBatch.ObjectSet;
-    props: MetalSampleBatch.Props;
-    linksType: MetalSampleBatch.Links;
-    strictProps: MetalSampleBatch.StrictProps;
-    requiredProps: 'sampleBatchId';
-    apiName: 'MetalSampleBatch';
-    description: 'A batch of physical metal samples collected by the robot for quality analysis at defined process stages.';
-    displayName: 'Metal Sample Batch';
+    objectSet: Isco8121CrosswalkEdge.ObjectSet;
+    props: Isco8121CrosswalkEdge.Props;
+    linksType: Isco8121CrosswalkEdge.Links;
+    strictProps: Isco8121CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8121CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8121 concepts to external registries.';
+    displayName: 'ISCO-8121 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,42 +160,42 @@ export interface MetalSampleBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sampleBatches: $ObjectMetadata.Link<ProductionRunRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8121ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sampleBatchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AlloyGrade'
+       *   display name: 'CanonicalTargetId'
        */
-      alloyGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisPending'
+       *   display name: 'ConceptNodeId'
        */
-      analysisPending: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CollectionTimestamp'
-       */
-      collectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface MetalSampleBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcessStage'
+       *   display name: 'MappingRelation'
        */
-      processStage: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleBatchId'
+       *   display name: 'OntologyVerificationState'
        */
-      sampleBatchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      sampleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface MetalSampleBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MetalSampleBatch';
+    rid: 'ri.Isco8121CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sampleBatchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MetalSampleBatch = {
+export const Isco8121CrosswalkEdge = {
   type: 'object',
-  apiName: 'MetalSampleBatch',
+  apiName: 'Isco8121CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sampleBatchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MetalSampleBatch',
+    rid: 'ri.Isco8121CrosswalkEdge',
   },
-} satisfies MetalSampleBatch & { internalDoNotUseMetadata: { rid: string } } as MetalSampleBatch;
+} satisfies Isco8121CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8121CrosswalkEdge;

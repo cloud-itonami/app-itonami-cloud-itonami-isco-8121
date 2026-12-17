@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotActorProfile } from './RobotActorProfile.js';
+import type { Isco8121SchemeEntry } from './Isco8121SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorActionGate {
+export namespace Isco8121Receipt {
   export type PropertyKeys =
-    | 'actionClassification'
-    | 'approverId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateDecision'
-    | 'gateId'
-    | 'gateTimestamp'
     | 'governanceStatus'
-    | 'requiresHumanSignoff'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governanceGates: RobotActorProfile.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8121SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionClassification'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionClassification: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApproverId'
-     */
-    readonly approverId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +64,45 @@ export namespace GovernorActionGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateDecision'
-     */
-    readonly gateDecision: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateTimestamp'
-     */
-    readonly gateTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanSignoff'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresHumanSignoff: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptId'
+     */
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace GovernorActionGate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorActionGate, GovernorActionGate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8121Receipt, Isco8121Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorActionGate.Props = keyof GovernorActionGate.Props,
-  > = $Osdk.Instance<GovernorActionGate, OPTIONS, K>;
+    K extends keyof Isco8121Receipt.Props = keyof Isco8121Receipt.Props,
+  > = $Osdk.Instance<Isco8121Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorActionGate.Props = keyof GovernorActionGate.Props,
+    K extends keyof Isco8121Receipt.Props = keyof Isco8121Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorActionGate extends $ObjectTypeDefinition {
+export interface Isco8121Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorActionGate';
-  primaryKeyApiName: 'gateId';
+  apiName: 'Isco8121Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorActionGate.ObjectSet;
-    props: GovernorActionGate.Props;
-    linksType: GovernorActionGate.Links;
-    strictProps: GovernorActionGate.StrictProps;
-    requiredProps: 'gateId';
-    apiName: 'GovernorActionGate';
-    description: 'A governance gate record that tracks whether a proposed robot action has been approved, blocked, or is pending human sign-off.';
-    displayName: 'Governor Action Gate';
+    objectSet: Isco8121Receipt.ObjectSet;
+    props: Isco8121Receipt.Props;
+    linksType: Isco8121Receipt.Links;
+    strictProps: Isco8121Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8121Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8121.';
+    displayName: 'ISCO-8121 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface GovernorActionGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceGates: $ObjectMetadata.Link<RobotActorProfile, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8121SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionClassification'
+       *   display name: 'CanonicalTargetId'
        */
-      actionClassification: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApproverId'
-       */
-      approverId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +199,45 @@ export interface GovernorActionGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateDecision'
-       */
-      gateDecision: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateTimestamp'
-       */
-      gateTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanSignoff'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresHumanSignoff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptId'
+       */
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface GovernorActionGate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorActionGate';
+    rid: 'ri.Isco8121Receipt';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorActionGate = {
+export const Isco8121Receipt = {
   type: 'object',
-  apiName: 'GovernorActionGate',
+  apiName: 'Isco8121Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorActionGate',
+    rid: 'ri.Isco8121Receipt',
   },
-} satisfies GovernorActionGate & { internalDoNotUseMetadata: { rid: string } } as GovernorActionGate;
+} satisfies Isco8121Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8121Receipt;

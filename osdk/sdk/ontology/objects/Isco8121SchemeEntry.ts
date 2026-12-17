@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRunRecord } from './ProductionRunRecord.js';
-import type { RobotActorProfile } from './RobotActorProfile.js';
+import type { Isco8121ConceptNode } from './Isco8121ConceptNode.js';
+import type { Isco8121Receipt } from './Isco8121Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FurnaceThermalRecord {
+export namespace Isco8121SchemeEntry {
   export type PropertyKeys =
-    | 'actorProfileId'
-    | 'captureTimestamp'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinTolerance'
-    | 'measuredTemperatureCelsius'
-    | 'robotId'
-    | 'sensorZone'
-    | 'thermalRecordId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly thermalRecord: $SingleLinkAccessor<RobotActorProfile>;
-    readonly thermalRecords: ProductionRunRecord.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco8121ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco8121Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorProfileId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly actorProfileId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaptureTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly captureTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace FurnaceThermalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinTolerance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWithinTolerance: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredTemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredTemperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RevisionLabel'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorZone'
+     *   display name: 'SchemeCode'
      */
-    readonly sensorZone: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThermalRecordId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly thermalRecordId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace FurnaceThermalRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FurnaceThermalRecord, FurnaceThermalRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8121SchemeEntry, Isco8121SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FurnaceThermalRecord.Props = keyof FurnaceThermalRecord.Props,
-  > = $Osdk.Instance<FurnaceThermalRecord, OPTIONS, K>;
+    K extends keyof Isco8121SchemeEntry.Props = keyof Isco8121SchemeEntry.Props,
+  > = $Osdk.Instance<Isco8121SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FurnaceThermalRecord.Props = keyof FurnaceThermalRecord.Props,
+    K extends keyof Isco8121SchemeEntry.Props = keyof Isco8121SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FurnaceThermalRecord extends $ObjectTypeDefinition {
+export interface Isco8121SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FurnaceThermalRecord';
-  primaryKeyApiName: 'thermalRecordId';
+  apiName: 'Isco8121SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FurnaceThermalRecord.ObjectSet;
-    props: FurnaceThermalRecord.Props;
-    linksType: FurnaceThermalRecord.Links;
-    strictProps: FurnaceThermalRecord.StrictProps;
-    requiredProps: 'thermalRecordId';
-    apiName: 'FurnaceThermalRecord';
-    description: 'A timestamped temperature measurement captured by the monitoring robot near a furnace or rolling-mill hot zone.';
-    displayName: 'Furnace Thermal Record';
+    objectSet: Isco8121SchemeEntry.ObjectSet;
+    props: Isco8121SchemeEntry.Props;
+    linksType: Isco8121SchemeEntry.Links;
+    strictProps: Isco8121SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco8121SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-8121).';
+    displayName: 'ISCO-8121 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface FurnaceThermalRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      thermalRecord: $ObjectMetadata.Link<RobotActorProfile, false>;
-      thermalRecords: $ObjectMetadata.Link<ProductionRunRecord, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco8121ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco8121Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'thermalRecordId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorProfileId'
+       *   display name: 'CanonicalParentScheme'
        */
-      actorProfileId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaptureTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      captureTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface FurnaceThermalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinTolerance'
+       *   display name: 'OntologyVerificationState'
        */
-      isWithinTolerance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredTemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RevisionLabel'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorZone'
+       *   display name: 'SchemeCode'
        */
-      sensorZone: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThermalRecordId'
+       *   display name: 'SchemeEntryId'
        */
-      thermalRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface FurnaceThermalRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FurnaceThermalRecord';
+    rid: 'ri.Isco8121SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'thermalRecordId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FurnaceThermalRecord = {
+export const Isco8121SchemeEntry = {
   type: 'object',
-  apiName: 'FurnaceThermalRecord',
+  apiName: 'Isco8121SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'thermalRecordId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FurnaceThermalRecord',
+    rid: 'ri.Isco8121SchemeEntry',
   },
-} satisfies FurnaceThermalRecord & { internalDoNotUseMetadata: { rid: string } } as FurnaceThermalRecord;
+} satisfies Isco8121SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco8121SchemeEntry;

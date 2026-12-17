@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagSampleForAnalysis {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    alloyGrade: {
-      displayName: 'AlloyGrade';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    analysisPending: {
-      displayName: 'AnalysisPending';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    collectionTimestamp: {
-      displayName: 'CollectionTimestamp';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +59,35 @@ export namespace flagSampleForAnalysis {
       nullable: false;
       type: 'string';
     };
-    processStage: {
-      displayName: 'ProcessStage';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    sampleBatchId: {
-      displayName: 'SampleBatchId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sampleCount: {
-      displayName: 'SampleCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace flagSampleForAnalysis {
   };
 
   /**
-   * Flags a sample batch as pending laboratory analysis for quality verification.
+   * Deterministically register a ISCO-8121 concept node from the official codebook.
    */
   export interface Params {
-    readonly alloyGrade: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly analysisPending?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly collectionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace flagSampleForAnalysis {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly processStage: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sampleBatchId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sampleCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace flagSampleForAnalysis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flags a sample batch as pending laboratory analysis for quality verification.
+     * Deterministically register a ISCO-8121 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagSampleForAnalysis.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagSampleForAnalysis.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Flags a sample batch as pending laboratory analysis for quality verification.
+ * Deterministically register a ISCO-8121 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} alloyGrade
- * @param {ActionParam.PrimitiveType<"boolean">} [analysisPending]
- * @param {ActionParam.PrimitiveType<"timestamp">} collectionTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} processStage
- * @param {ActionParam.PrimitiveType<"string">} sampleBatchId
- * @param {ActionParam.PrimitiveType<"integer">} [sampleCount]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagSampleForAnalysis extends ActionDefinition<flagSampleForAnalysis.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagSampleForAnalysis';
-    description: 'Flags a sample batch as pending laboratory analysis for quality verification.';
-    displayName: 'Flag Sample for Analysis';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-8121 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MetalSampleBatch: {
+      Isco8121ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagSampleForAnalysis.ParamsDefinition;
-    rid: 'ri.action.flag-sample-for-analysis';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-sample-for-analysis';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: flagSampleForAnalysis.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'flagSampleForAnalysis';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'flag-sample-for-analysis';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagSampleForAnalysis: flagSampleForAnalysis = {
-  apiName: 'flagSampleForAnalysis',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'flag-sample-for-analysis',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
